@@ -91,16 +91,16 @@ def seed_database() -> None:
                 raw_event['event_date'] = sf['date']
                 clean_event = StandardizedEvent.model_validate(raw_event)
 
-                # 1. Handle late-night events (12:00 AM - 5:59 AM) -> shift to next calendar day
+                # Handle late-night events (12:00 AM - 5:59 AM) -> shift to next calendar day
                 if clean_event.start_time.hour < 6:
                     clean_event.start_time += timedelta(days=1)
                     clean_event.end_time += timedelta(days=1)
 
-                # 2. Handle events starting before midnight and ending after midnight
+                # Handle events starting before midnight and ending after midnight
                 if clean_event.end_time < clean_event.start_time:
                     clean_event.end_time += timedelta(days=1)
 
-                # 3. Localize to Eastern Time
+                # Localize to Eastern Time
                 start_dt = ensure_eastern(clean_event.start_time)
                 end_dt = ensure_eastern(clean_event.end_time)
 
@@ -109,7 +109,9 @@ def seed_database() -> None:
                     clean_event.location_name = "Manhattan Dining Room Deck 7 Aft"
                 if clean_event.stage_name == "Kinetic Ocean":
                     clean_event.location_name = "Pool Deck Deck 16"
-
+                if clean_event.location_name == "Spice H20 Deck 17 AFT":
+                    clean_event.location_name = "Spice H2O Deck 17 AFT"
+                
                 # Get or create Location record respecting the (name, location_name) constraint
                 location = session.query(Location).filter_by(
                     location_name=clean_event.location_name,

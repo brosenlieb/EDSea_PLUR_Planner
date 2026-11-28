@@ -29,9 +29,9 @@ Follow these instructions to get a local copy up and running for development and
 
 ### Prerequisites
 
-Check [requirements.txt](https://github.com/brosenlieb/EDSea_PLUR_Planner/blob/main/backend/app/requirements.txt) to know what installs are needed.  
+Check [requirements.txt](https://github.com/brosenlieb/EDSea_PLUR_Planner/blob/main/backend/requirements.txt) to know what installs may be needed (especially if developing outside of Docker).  
 
-You'll also need Docker for the containerized version of PostgreSQL, and you may want pgAdmin or a similar client to directly view DB tables.
+You'll need **Docker** and **Docker Compose** for the containerized version the application (the primary deployment method), and you may want pgAdmin or a similar client to directly view DB tables.
 
 ## Install & Setup
 
@@ -41,15 +41,32 @@ You'll also need Docker for the containerized version of PostgreSQL, and you may
 2. **Navigate to the project directory**
 
    `cd EDSea_PLUR_Planner`
-3.  **Install Dependencies**
+3.  **Create a `.env` file**
 
-    `npm install`
-4.  **Environement**
+    Copy `.env.example` to `.env` in the same directory, then set:
+    - `DB_USER` — PostgreSQL superuser name
+    - `DB_PASSWORD` — PostgreSQL superuser password
+    - `DB_NAME` — Database name (e.g. `plur_planner`)
 
-    Copy `.env.example` to your root directory and replace with your own relevant values
-5.  **Run the app**
+    These are referenced by `docker-compose.yml` to configure the Postgres container and inject the connection string.
+4.  **Run the full stack**
 
-    Use `uvicorn` and `npm` to launch the server, then navigate to `http://localhost:3000`
+    `docker compose up`
+
+    This starts three services:
+    - **PostgreSQL** (port 5432) with pgvector extension
+    - **Backend** (port 8000) — FastAPI
+    - **Frontend** (port 3000) — Next.js (dev)
+
+    Navigate to `http://localhost:3000`.
+5.  **Seed the database** (one-time, first run)
+
+    Run the seed scripts from the repo root with PostgreSQL up and `.env` configured:
+
+    ```
+    python data/scripts/seed_db.py
+    python data/scripts/seed_distances.py
+    ```
 
 ## Contributing
 
