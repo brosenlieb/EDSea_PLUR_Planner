@@ -3,13 +3,13 @@ from pathlib import Path
 from itertools import combinations
 
 data_dir = Path(__file__).parent.parent
-json_out_location = f"{data_dir}/raw/stage_distances.json"
+json_out_location = f"{data_dir}/raw/location_distances.json"
 
 norm_locations = [
-    "Pool Deck Deck 16", "Manhattan Dining Room Deck 7 Aft", "Spice H20 Deck 17 Aft", 
+    "Pool Deck Deck 16", "Manhattan Dining Room Deck 7 Aft", "Spice H2O Deck 17 Aft", 
     "Joy Theater Deck 7 Fwd","Atrium Deck 6 Mid", "The Social Deck 6 Mid",
     "Casino Deck 7 Mid", "The Cavern Deck 8 Mid", "Harvest Caye - Beach", 
-    "Taste & Savor Deck 6 Aft"
+    "Taste & Savor Deck 6 Aft", "Maltings Whiskey Bar Deck 6 Mid", "Observation Lounge Deck 15 Fwd"
     ]
 
 distance_minutes = 5

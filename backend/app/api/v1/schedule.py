@@ -282,4 +282,8 @@ def attach_walking_times(schedule_slots: List[dict], db: Session) -> List[dict]:
                     (from_loc_name, to_loc_name)
                 )
 
+        pair = (from_loc_name, to_loc_name)
+        if distance_lookup.get(pair) is None:
+            print("MISS PAIR:", repr(from_loc_name), "->", repr(to_loc_name))
+
     return sorted_slots
