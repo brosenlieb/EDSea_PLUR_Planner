@@ -56,7 +56,7 @@ def seed_location_distances() -> None:
             dist = entry["distance_minutes"]
 
             # Add additional time when returning from beach for security screening
-            if loc_a == "Harvest Caye Beach":
+            if loc_a == "Harvest Caye - Beach":
                 dist += 2
 
             if not loc_a or not loc_b:
