@@ -8,7 +8,7 @@ from fastapi.encoders import jsonable_encoder
 from sqlalchemy.orm import Session, joinedload, selectinload
 from sqlalchemy import text
 from zoneinfo import ZoneInfo
-from datetime import datetime, timezone
+from datetime import datetime, timezone, date, timedelta
 
 from app.api.deps import get_db
 from app.core.recommendation import get_recommendations
@@ -229,6 +229,12 @@ def get_distance_lookup(db: Session) -> Dict[Tuple[str, str], int]:
 
     return lookup
 
+def normalize_festival_day(dt: datetime) -> date:
+    eastern = dt.astimezone(EASTERN_TZ)
+    if eastern.hour < 6:
+        return (eastern.date() - timedelta(days=1))
+    return eastern.date()
+
 def attach_walking_times(schedule_slots: List[dict], db: Session) -> List[dict]:
     """
     Populates `next_location_walking_minutes` on each performance and activity
@@ -250,7 +256,7 @@ def attach_walking_times(schedule_slots: List[dict], db: Session) -> List[dict]:
         if current.get("category") == "announcement":
             continue
 
-        current_festival_day = current["start_time"].date()
+        current_festival_day = normalize_festival_day(current["start_time"])
 
         # Scan forward to find the next actionable performance or activity
         next_actionable = None
@@ -267,7 +273,7 @@ def attach_walking_times(schedule_slots: List[dict], db: Session) -> List[dict]:
             continue
 
         # Skip if the next event is on a different festival day (current is final event of the day)
-        next_festival_day = next_actionable["start_time"].date()
+        next_festival_day = normalize_festival_day(next_actionable["start_time"])
         if next_festival_day != current_festival_day:
             continue
 
@@ -281,9 +287,5 @@ def attach_walking_times(schedule_slots: List[dict], db: Session) -> List[dict]:
                 current["next_location_walking_minutes"] = distance_lookup.get(
                     (from_loc_name, to_loc_name)
                 )
-
-        pair = (from_loc_name, to_loc_name)
-        if distance_lookup.get(pair) is None:
-            print("MISS PAIR:", repr(from_loc_name), "->", repr(to_loc_name))
 
     return sorted_slots

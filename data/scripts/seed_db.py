@@ -109,8 +109,6 @@ def seed_database() -> None:
                     clean_event.location_name = "Manhattan Dining Room Deck 7 Aft"
                 if clean_event.stage_name == "Kinetic Ocean":
                     clean_event.location_name = "Pool Deck Deck 16"
-                if clean_event.location_name == "Spice H20 Deck 17 AFT":
-                    clean_event.location_name = "Spice H2O Deck 17 AFT"
                 
                 # Get or create Location record respecting the (name, location_name) constraint
                 location = session.query(Location).filter_by(
