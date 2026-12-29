@@ -69,7 +69,8 @@ def generate_optimal_schedule(
                 perf_by_artist.setdefault(aid, []).append(ev["id"])
         
     for artist_id, event_ids in perf_by_artist.items():
-        model.AddAtMostOne([attendance_vars[eid] for eid in event_ids])
+        if artist_id not in favorite_artist_ids:
+            model.AddAtMostOne([attendance_vars[eid] for eid in event_ids])
 
     # Constraint 2: Factor in walking time and overlapping sets
     for i in range(len(events)):

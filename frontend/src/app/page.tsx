@@ -135,7 +135,7 @@ function ArtistSelection({ favorites, setFavorites, activityPrefs, setActivityPr
       />
 
       <div className="flex justify-between items-center mt-6">
-        <p className="text-sm">Selected: {favorites.length} / 10 (Minimum 3)</p>
+        <div />
         <button
           disabled={!isSelectionValid}
           onClick={onNext}
