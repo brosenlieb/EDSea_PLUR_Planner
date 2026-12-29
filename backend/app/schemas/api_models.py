@@ -35,7 +35,7 @@ class RecommendationRequest(BaseModel):
         limit (int): The maximum number of recommendations to return. Defaults to 10.
     """
     favorite_artist_ids: List[int]
-    limit: int = 10
+    limit: int = 20
 
 class RecommendedArtist(BaseModel):
     """

@@ -92,7 +92,7 @@ def generate_schedule(
         return {"slug": cached_schedule.slug, "events": cached_schedule.schedule_data}
 
     # Cache Miss: Proceed with fetching data and running the solver
-    recommended_artists = get_recommendations(db, payload.favorite_artist_ids, limit=10)
+    recommended_artists = get_recommendations(db, payload.favorite_artist_ids, limit=20)
     recommended_ids = [a.id for a in recommended_artists]
     target_artist_ids = set(payload.favorite_artist_ids + recommended_ids)
     
